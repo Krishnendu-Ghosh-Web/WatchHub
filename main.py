@@ -16,6 +16,12 @@ app.mount("/res", StaticFiles(directory="res"), name="res")
 @app.get("/")
 async def serve_index():
     return FileResponse("index.html", media_type="text/html")
+@app.get("/lib.js")
+async def serve_lib():
+    return FileResponse(
+        "lib.js",
+        media_type="application/javascript"
+    )
 
 @app.get("/app.js")
 async def serve_library():
