@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WatchParty API Test</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 2% 5%; }
+        h1 { color: #38bdf8; }
+        .controls { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; }
+        input, button { padding: 10px 15px; border-radius: 8px; border: none; font-size: 1rem; }
+        button { background: #2563eb; color: white; cursor: pointer; font-weight: bold; }
+        button:hover { background: #1d4ed8; }
+        button:disabled { background: #475569; cursor: not-allowed; }
+        
+        .layout { display: flex; flex-direction: row; gap: 20px; flex-wrap: wrap; }
+        .main-movie { flex: 3; min-width: 300px; display: flex; flex-direction: column; gap: 10px; }
+        .cameras { flex: 1; min-width: 250px; display: flex; flex-direction: column; gap: 10px; }
+        
+        video { width: 100%; border-radius: 12px; background: #000; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5); }
+        .camera-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    </style>
+</head>
+<body>
+    <h1>WatchParty Minimal Test</h1>
+    
+    <div class="controls">
+        <label>
+            📂 Select Local Movie:
+            <input type="file" id="video-selector" accept="video/*" />
+        </label>
+        <button id="join-btn">🚀 Join Room & Go Live</button>
+    </div>
+
+    <div class="layout">
+        <div class="main-movie">
+            <video id="my-movie-player" controls preload="metadata"></video>
+        </div>
+        <div class="cameras">
+            <h3>Reactions</h3>
+            <div id="camera-grid" class="camera-grid"></div>
+        </div>
+    </div>
+
+    <!-- Import our API strictly via the backend server -->
+    <script type="module">
+        import WatchParty from '/lib.js'; 
+
+        // 1. Handle File Loading locally
+        document.getElementById('video-selector').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('my-movie-player').src = URL.createObjectURL(file);
+            }
+        });
+
+        // 2. Wrap the API trigger inside the user click (fixes Mobile Autoplay policies)
+        document.getElementById('join-btn').addEventListener('click', () => {
+            // Because we fetch from /lib.js on the same server, wsUrl automatically deduces itself!
+            const party = new WatchParty({
+                roomId: 'test-room-1', // Hardcoded for this test
+                mainVideoElement: document.getElementById('my-movie-player'),
+                reactionsContainer: document.getElementById('camera-grid')
+            });
+            
+            party.join();
+            
+            document.getElementById('join-btn').disabled = true;
+            document.getElementById('join-btn').innerText = "✅ Joined Successfully";
+        });
+    </script>
+</body>
+</html>

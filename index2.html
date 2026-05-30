@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Party</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="starter">
+        <div class="box">
+            <div class="heading">Create New Room</div>
+            <div id="generated-code"></div>
+            <button id="post-code-gen-join-btn" hidden>Join This Room</button>
+            <button id="code-gen">Generate Code</button>
+        </div>
+        <div class="or">or</div>
+        <div class="box">
+            <div class="heading">Join Existing Room</div>
+            <input type="text" placeholder="Enter Room Code">
+            <button>Join This Room</button>
+        </div>
+    </div>
+    <div id="root" class="hidden">
+        <div style="position: absolute;top: 0;right: 0;display: flex;gap: 1rem;">
+            <div style="display: none;gap:1rem" id="menubtns">
+                <button>Add New Video</button>
+                <button>Leave Room</button>
+                <button>Share Code</button>
+            </div>
+            <button
+                onclick="menubtns.style.display=='flex'?menubtns.style.display='none':menubtns.style.display='flex'">menu</button>
+        </div>
+        <video id="video" hidden></video>
+        <div id="people">
+        </div>
+    </div>
+</body>
+<script src="app.js"></script>
+
+</html>

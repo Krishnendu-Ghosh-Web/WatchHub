@@ -1,0 +1,140 @@
+:root {
+    --bs: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.6);
+    --br: 0.5rem;
+    --bg: rgb(222, 255, 231);
+    --text: rgb(20, 20, 20);
+    --acc: rgb(68, 174, 89);
+    --acc-text: rgb(242, 255, 245);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: rgb(8, 37, 12);
+        --text: rgb(230, 230, 230);
+        --acc: rgb(34, 101, 47);
+        --acc-text: rgb(230, 255, 237);
+    }
+}
+
+body {
+    margin: 0;
+    font-family: system-ui;
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+.hidden {
+    display: none !important;
+}
+
+#root {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+#video {
+    width: 25vmin;
+    height: auto;
+    border-radius: 0.5rem;
+    box-shadow: var(--bs);
+}
+
+#people {
+    display: flex;
+    overflow: auto;
+    padding: 0.5rem;
+    gap: 0.5rem;
+    scrollbar-width: thin;
+}
+
+.person {
+    border-radius: 0.5rem;
+    box-shadow: var(--bs);
+}
+
+
+#starter {
+    display: flex;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 100vw;
+    max-height: 100vw;
+    overflow: auto;
+    align-items: stretch;
+}
+
+@media screen and (max-aspect-ratio: 1) {
+    #starter {
+        flex-direction: column;
+        /* justify-content: center; */
+        align-items: stretch;
+    }
+}
+
+#starter>div.box {
+    margin: 1rem;
+    padding: 1rem;
+    box-shadow: var(--bs);
+    border-radius: var(--br);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 1rem;
+    width: min(20rem, 80vmin);
+}
+
+#generated-code {
+    color: var(--acc);
+    display: flex;
+    justify-content: center;
+}
+
+#starter .heading {
+    font-size: larger;
+    font-weight: bold;
+}
+
+#starter .or {
+    display: flex;
+    align-items: center;
+    font-size: larger;
+    font-weight: bold;
+    font-family: monospace;
+    justify-content: center;
+}
+
+button,
+input {
+    font-size: medium;
+    font-family: system-ui;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    border: none;
+    box-shadow: var(--bs);
+}
+
+button {
+    background-color: var(--acc);
+    color: var(--acc-text);
+    box-shadow: none;
+    cursor: pointer;
+}
+
+button:active {
+    scale: 1.1;
+}
+
+input {
+    background-color: var(--bg);
+    color: var(--text);
+}

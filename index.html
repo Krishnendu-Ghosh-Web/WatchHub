@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Party</title>
+    <style>
+        :root {
+            --bs: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.6);
+            --br: 0.5rem;
+            --bg: rgb(222, 255, 231);
+            --text: rgb(20, 20, 20);
+            --acc: rgb(68, 174, 89);
+            --acc-text: rgb(242, 255, 245);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: rgb(8, 37, 12);
+                --text: rgb(230, 230, 230);
+                --acc: rgb(34, 101, 47);
+                --acc-text: rgb(230, 255, 237);
+            }
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui;
+            color: white;
+            overflow: hidden;
+            font-family: system-ui;
+            background-color: var(--bg);
+            color: var(--text);
+
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 193, 7, 0.15), transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(255, 193, 7, 0.12), transparent 30%),
+                linear-gradient(135deg, #050505, #111111, #050505);
+
+            background-size: 200% 200%;
+            animation: bgMove 15s ease infinite;
+        }
+
+        @keyframes bgMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 12s infinite ease-in-out;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: #ffc107;
+            top: -50px;
+            left: -50px;
+        }
+
+        .shape2 {
+            width: 250px;
+            height: 250px;
+            background: #ff9800;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: 3s;
+        }
+
+        .shape3 {
+            width: 200px;
+            height: 200px;
+            background: #ffe082;
+            top: 50%;
+            left: 50%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) translateX(0px);
+            }
+
+            50% {
+                transform: translateY(-40px) translateX(20px);
+            }
+        }
+
+        #starter>div.box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 2rem;
+            min-width: 320px;
+
+            animation: fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            position: absolute;
+            top: 80px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin: 0;
+            font-weight: 900;
+            letter-spacing: 2px;
+
+            color: #3d55aa;
+
+            text-shadow:
+                0 0 10px rgba(124, 58, 237, .8),
+                0 0 20px rgba(124, 58, 237, .6),
+                0 0 40px rgba(6, 182, 212, .4),
+                0 0 60px rgba(6, 182, 212, .2);
+        }
+
+
+        .hero p {
+            color: rgba(18, 18, 18, 0.75);
+            font-size: 1.2rem;
+            letter-spacing: 1.5px;
+            font-weight: 300;
+        }
+
+
+        .hidden {
+            display: none !important;
+        }
+
+        #root {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        #video {
+            width: 25vmin;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: var(--bs);
+            background-color: #000;
+        }
+
+        #people {
+            display: flex;
+            overflow: auto;
+            padding: 0.5rem;
+            gap: 0.5rem;
+            scrollbar-width: thin;
+        }
+
+        .person {
+            border-radius: 0.5rem;
+            box-shadow: var(--bs);
+        }
+
+
+        #starter {
+            display: flex;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 100vw;
+            max-height: 100vw;
+            overflow: auto;
+            align-items: stretch;
+        }
+
+        @media screen and (max-aspect-ratio: 1) {
+            #starter {
+                flex-direction: column;
+                /* justify-content: center; */
+                align-items: stretch;
+            }
+        }
+
+        #starter>div.box {
+            margin: 1rem;
+            padding: 1rem;
+            box-shadow: var(--bs);
+            border-radius: var(--br);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 1rem;
+        }
+
+        #starter .heading {
+            font-size: larger;
+            font-weight: bold;
+        }
+
+        #starter .or {
+            display: flex;
+            align-items: center;
+            font-size: larger;
+            font-weight: bold;
+            font-family: monospace;
+            justify-content: center;
+        }
+
+        /* Added a class for the generated room code text */
+        .room-code-display {
+            font-size: 1.5rem;
+            font-family: monospace;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 2px;
+            color: var(--acc);
+            min-height: 2rem;
+        }
+
+        button,
+        input {
+            font-size: medium;
+            font-family: system-ui;
+            margin: 0;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            border: none;
+            box-shadow: var(--bs);
+        }
+
+        button {
+            background-color: var(--acc);
+            color: var(--acc-text);
+            box-shadow: none;
+            cursor: pointer;
+        }
+
+        button:active {
+            scale: 1.1;
+        }
+
+        input {
+            background-color: var(--bg);
+            color: var(--text);
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: inset 0 0 0 1px var(--acc), 0 0 0 1px var(--acc);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+    <div class="bg-shape shape3"></div>
+    <div class="hero">
+        <h1>WatchHub</h1>
+        <p>Watch Movies Together. Chat. Video Call. Enjoy.</p>
+    </div>
+    <div id="starter" class="hidden">
+        <div class="box">
+            <div class="heading">Create New Room</div>
+            <div class="room-code-display" id="display-room-code"></div>
+            <button id="btn-create">Generate Code</button>
+            <button id="btn-join-created" class="hidden">Join Created Room</button>
+        </div>
+        <div class="or">or</div>
+        <div class="box">
+            <div class="heading">Join Existing Room</div>
+            <input type="text" id="input-room-code" placeholder="Enter Room Code" maxlength="8" autocomplete="off"
+                spellcheck="false">
+            <button id="btn-join-input">Join This Room</button>
+        </div>
+    </div>
+
+    <div id="root" class="hidden">
+        <div
+            style="position: absolute; top: 1rem; left: 1rem; z-index: 50; display: flex; gap: 0.75rem; align-items: center;">
+            <label for="file-input"
+                style="background-color: var(--acc); color: var(--acc-text); padding: 0.5rem 1rem; border-radius: 0.25rem; box-shadow: var(--bs); cursor: pointer; font-size: medium; font-weight: bold;">
+                📂 Select Movie
+            </label>
+            <input type="file" id="file-input" accept="video/*" class="hidden">
+
+            <div id="room-badge"
+                style="background-color: var(--bg); color: var(--text); padding: 0.5rem 1rem; border-radius: 0.25rem; box-shadow: var(--bs); font-family: monospace; font-weight: bold; font-size: medium;">
+            </div>
+
+            <button id="btn-leave" style="background-color: #ef4444; color: white;">Leave Room</button>
+        </div>
+
+        <video id="video" poster="res/video.png" controls></video>
+
+        <div id="people"></div>
+    </div>
+</body>
+
+<script type="module">
+    import WatchParty from './lib.js';
+
+    let root = document.getElementById("root")
+    let video = document.getElementById("video")
+    let people = document.getElementById("people")
+    let starter = document.getElementById("starter")
+
+    let party = null; // WatchParty Instance
+
+    function switchToStarter() {
+        root.classList.add("hidden")
+        starter.classList.remove("hidden")
+    }
+
+    function switchToRoot() {
+        starter.classList.add("hidden")
+        root.classList.remove("hidden")
+    }
+
+    /***
+     * <root-container>
+     * <video-container />
+     * <people-container></people-container>
+     * </root-container>
+     */
+
+    // --- YOUR UNTOUCHED LAYOUT ENGINE ---
+    function layout() {
+        let video_ar = video.clientWidth / video.clientHeight
+        let minAxis = Math.min(window.innerHeight, window.innerWidth)
+        let P_min = 0.2 * minAxis //10 vmin
+        let P_max = 0.35 * minAxis
+        let device_ar = window.innerWidth / window.innerHeight
+
+        // |_|_| Horizontal Fitting
+        // growing video using P_min as constraint
+        let vw_horiz = window.innerWidth - P_min
+        let vh_horiz = vw_horiz / video_ar
+        if (vh_horiz > window.innerHeight) {
+            vh_horiz = window.innerHeight
+            vw_horiz = vh_horiz * video_ar
+
+        }
+        // growing video using P_max as constraint
+        let pw_horiz = window.innerWidth - vw_horiz
+        if (pw_horiz > P_max) {
+            pw_horiz = P_max
+            let nvw_horiz = window.innerWidth - pw_horiz
+            let nvh_horiz = nvw_horiz / video_ar
+            if (nvh_horiz <= window.innerHeight) {
+                vw_horiz = nvw_horiz
+                vh_horiz = nvh_horiz
+            }
+        }
+        // calc residual area
+        let ra_horiz = (window.innerHeight - vh_horiz) * vw_horiz
+
+
+        // |-| Vertical Fitting
+        // growing video using P_min as constraint
+        let vh_vertix = window.innerHeight - P_min
+        let vw_vertix = vh_vertix * video_ar
+        if (vw_vertix > window.innerWidth) {
+            vw_vertix = window.innerWidth
+            vh_vertix = vw_vertix / video_ar
+        }
+        let ph_vertix = window.innerHeight - vh_vertix
+        if (ph_vertix > P_max) {
+            ph_vertix = P_max
+            let nvh_vertix = window.innerHeight - ph_vertix
+            let nvw_vertix = nvh_vertix * video_ar
+            if (nvw_vertix <= window.innerWidth) {
+                vw_vertix = nvw_vertix
+                vh_vertix = nvh_vertix
+            }
+        }
+        // calc residual area
+        let ra_vertix = (window.innerWidth - vw_vertix) * vh_vertix
+
+        // Step 4: Compare
+        let root_flex, video_flex_grow;
+
+        if (ra_horiz <= ra_vertix) {
+            root_flex = "row"
+            video_flex_grow = vw_horiz / (window.innerWidth - vw_horiz)
+            root.style.flexDirection = "row"
+            video.style.width = `${vw_horiz}px`
+            video.style.height = `${vh_horiz}px`
+            people.style.width = `${pw_horiz}px`
+            people.style.height = `100%`
+            people.style.flexDirection = 'column'
+        }
+        else {
+            root_flex = "column"
+            video_flex_grow = vh_vertix / (window.innerHeight - vh_vertix)
+            root.style.flexDirection = "column"
+            video.style.width = `${vw_vertix}px`
+            video.style.height = `${vh_vertix}px`
+            people.style.height = `${ph_vertix}px`
+            people.style.width = `100%`
+            people.style.flexDirection = 'row'
+        }
+    }
+
+
+    // --- WATCHPARTY INTEGRATION LOGIC ---
+
+    // Generate Room Code
+    document.getElementById('btn-create').addEventListener('click', () => {
+        const chars = 'ABCDEFGHJKLMNPRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+
+        document.getElementById('display-room-code').textContent = code;
+        document.getElementById('btn-create').classList.add('hidden');
+        document.getElementById('btn-join-created').classList.remove('hidden');
+    });
+
+    // Join Generated Room
+    document.getElementById('btn-join-created').addEventListener('click', () => {
+        const code = document.getElementById('display-room-code').textContent;
+        if (code) enterRoom(code);
+    });
+
+    // Join Input Room
+    document.getElementById('btn-join-input').addEventListener('click', () => {
+        const code = document.getElementById('input-room-code').value.trim().toUpperCase();
+        if (!code) {
+            alert('Please enter a room code.');
+            return;
+        }
+        enterRoom(code);
+    });
+
+    // Handle Local File Selection
+    document.getElementById('file-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        video.src = URL.createObjectURL(file);
+
+        // The real video might have a different aspect ratio than the placeholder poster.
+        // Wait for metadata to load, then re-trigger layout engine to perfectly adapt.
+        video.addEventListener('loadedmetadata', () => {
+            layout();
+        }, { once: true });
+    });
+
+    // Enter Room & Init Engine
+    function enterRoom(roomId) {
+        switchToRoot();
+        layout(); // Call layout once DOM is visible so calculations are accurate
+
+        document.getElementById('room-badge').textContent = 'Room: ' + roomId;
+
+        party = new WatchParty({
+            roomId: roomId,
+            mainVideoElement: video,
+            reactionsContainer: people
+        });
+
+        party.join();
+    }
+
+    // Leave Room
+    document.getElementById('btn-leave').addEventListener('click', () => {
+        if (party) {
+            party.quit();
+            party = null;
+        }
+
+        // Reset State
+        video.src = '';
+        people.innerHTML = '';
+        document.getElementById('file-input').value = '';
+
+        // Reset Starter UI
+        document.getElementById('display-room-code').textContent = '';
+        document.getElementById('btn-create').classList.remove('hidden');
+        document.getElementById('btn-join-created').classList.add('hidden');
+        document.getElementById('input-room-code').value = '';
+
+        switchToStarter();
+    });
+
+    (function main() {
+        window.onresize = layout
+        switchToStarter()
+        layout() // Using the poster ensures dimensions aren't 0 during initial hidden layout
+    })()
+</script>
+
+</html>

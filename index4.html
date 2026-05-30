@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WatchParty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-card: #111827;
+            --bg-input: #1e293b;
+            --border: #1e293b;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --accent-glow: rgba(99, 102, 241, 0.25);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --green: #22c55e;
+            --red: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header .room-badge {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-input);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .header .room-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .btn-leave {
+            display: none;
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 7px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-leave:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        /* ========== LOBBY ========== */
+        .lobby {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            gap: 40px;
+            overflow-y: auto;
+        }
+
+        .lobby-hero {
+            text-align: center;
+            max-width: 480px;
+        }
+
+        .lobby-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #c7d2fe, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .lobby-hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .lobby-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .lobby-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.3s;
+        }
+
+        .lobby-card:hover {
+            border-color: var(--accent);
+        }
+
+        .lobby-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .lobby-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .lobby-card input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            color: var(--text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .lobby-card input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-input);
+        }
+
+        .room-code-display {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 6px;
+            color: var(--accent-hover);
+        }
+
+        .room-code-display button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        /* ========== ROOM (Watch Party Active) ========== */
+        .room {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .room-layout {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* --- Movie Section --- */
+        .movie-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 12px;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .movie-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .movie-toolbar .file-picker-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .movie-toolbar .file-picker-label:hover {
+            border-color: var(--accent);
+        }
+
+        .movie-toolbar .file-name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 200px;
+        }
+
+        .movie-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            min-height: 0;
+        }
+
+        .movie-container video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .movie-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+        }
+
+        .movie-placeholder .icon {
+            font-size: 3rem;
+            opacity: 0.5;
+        }
+
+        /* --- Reactions Sidebar --- */
+        .reactions-sidebar {
+            width: 280px;
+            border-left: 1px solid var(--border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow-y: auto;
+            background: var(--bg-card);
+        }
+
+        .reactions-sidebar h3 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .camera-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .camera-grid video {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #000;
+            border: 2px solid var(--border);
+        }
+
+        /* ========== MOBILE ========== */
+        @media (max-width: 768px) {
+            .lobby-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .room-layout {
+                flex-direction: column;
+            }
+
+            .reactions-sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid var(--border);
+                max-height: 30vh;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 10px;
+            }
+
+            .reactions-sidebar h3 {
+                display: none;
+            }
+
+            .camera-grid {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .camera-grid video {
+                width: calc(50% - 4px);
+                aspect-ratio: 1;
+            }
+
+            .movie-container {
+                min-height: 40vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="logo">WatchParty</div>
+        <div class="room-badge" id="room-badge">
+            <span class="dot"></span>
+            <span id="header-room-id"></span>
+        </div>
+        <button class="btn-leave" id="btn-leave" onclick="leaveRoom()">Leave Room</button>
+    </header>
+
+    <!-- ========== LOBBY SCREEN ========== -->
+    <main class="lobby" id="lobby-screen">
+        <div class="lobby-hero">
+            <h1>Watch Together, Anywhere.</h1>
+            <p>Create a room, share the code with your family or friends, select a local video file on each device, and
+                enjoy perfectly synchronized playback with live video reactions.</p>
+        </div>
+
+        <div class="lobby-actions">
+            <!-- CREATE ROOM -->
+            <div class="lobby-card">
+                <h3>🎬 Create a New Room</h3>
+                <p>Generate a unique room code and share it with others.</p>
+                <button class="btn-primary" id="btn-create" onclick="createRoom()">Create Room</button>
+                <div class="room-code-display" id="created-room-code">
+                    <span id="generated-code"></span>
+                    <button onclick="copyCode()" title="Copy Code">📋</button>
+                </div>
+                <button class="btn-secondary" id="btn-join-created" style="display:none"
+                    onclick="joinCreatedRoom()">Join Created Room →</button>
+            </div>
+
+            <!-- JOIN ROOM -->
+            <div class="lobby-card">
+                <h3>🔗 Join an Existing Room</h3>
+                <p>Enter the room code shared by the host.</p>
+                <input type="text" id="join-room-input" placeholder="Enter Room Code" maxlength="8" autocomplete="off"
+                    spellcheck="false">
+                <button class="btn-primary" onclick="joinInputRoom()">Join Room</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== ROOM SCREEN ========== -->
+    <div class="room" id="room-screen">
+        <div class="room-layout">
+            <div class="movie-section">
+                <div class="movie-toolbar">
+                    <label class="file-picker-label">
+                        📂 Select Movie
+                        <input type="file" accept="video/*" id="file-input" hidden>
+                    </label>
+                    <span class="file-name" id="file-name">No file selected</span>
+                </div>
+                <div class="movie-container">
+                    <div class="movie-placeholder" id="movie-placeholder">
+                        <span class="icon">🎞️</span>
+                        <span>Select a local video file to begin.</span>
+                    </div>
+                    <video id="movie-player" controls style="display:none"></video>
+                </div>
+            </div>
+
+            <aside class="reactions-sidebar">
+                <h3>Live Reactions</h3>
+                <div class="camera-grid" id="camera-grid"></div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- ========== LOGIC ========== -->
+    <script type="module">
+        import WatchParty from '/lib.js';
+
+        let party = null;
+        let currentRoomId = null;
+
+        // Expose functions to global scope for onclick handlers
+        window.createRoom = createRoom;
+        window.copyCode = copyCode;
+        window.joinCreatedRoom = joinCreatedRoom;
+        window.joinInputRoom = joinInputRoom;
+        window.leaveRoom = leaveRoom;
+
+        function generateRoomCode() {
+            const chars = 'ABCDEFGHJKLMNPRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+            return code;
+        }
+
+        function createRoom() {
+            const code = generateRoomCode();
+            document.getElementById('generated-code').textContent = code;
+            document.getElementById('created-room-code').style.display = 'flex';
+            document.getElementById('btn-join-created').style.display = 'block';
+            document.getElementById('btn-create').disabled = true;
+            document.getElementById('btn-create').textContent = 'Room Created ✓';
+            currentRoomId = code;
+        }
+
+        function copyCode() {
+            const code = document.getElementById('generated-code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Room code copied: ' + code);
+            });
+        }
+
+        function joinCreatedRoom() {
+            if (currentRoomId) enterRoom(currentRoomId);
+        }
+
+        function joinInputRoom() {
+            const code = document.getElementById('join-room-input').value.trim().toUpperCase();
+            if (!code) { alert('Please enter a room code.'); return; }
+            enterRoom(code);
+        }
+
+        function enterRoom(roomId) {
+            currentRoomId = roomId;
+
+            // Switch screens
+            document.getElementById('lobby-screen').style.display = 'none';
+            document.getElementById('room-screen').style.display = 'flex';
+            document.getElementById('room-badge').style.display = 'flex';
+            document.getElementById('btn-leave').style.display = 'block';
+            document.getElementById('header-room-id').textContent = 'Room: ' + roomId;
+
+            // Initialize the WatchParty engine
+            party = new WatchParty({
+                roomId: roomId,
+                mainVideoElement: document.getElementById('movie-player'),
+                reactionsContainer: document.getElementById('camera-grid')
+            });
+            party.join();
+        }
+
+        function leaveRoom() {
+            if (party) { party.quit(); party = null; }
+
+            // Reset UI
+            document.getElementById('lobby-screen').style.display = 'flex';
+            document.getElementById('room-screen').style.display = 'none';
+            document.getElementById('room-badge').style.display = 'none';
+            document.getElementById('btn-leave').style.display = 'none';
+            document.getElementById('movie-player').style.display = 'none';
+            document.getElementById('movie-player').src = '';
+            document.getElementById('movie-placeholder').style.display = 'flex';
+            document.getElementById('file-name').textContent = 'No file selected';
+            document.getElementById('camera-grid').innerHTML = '';
+
+            // Reset lobby create state
+            document.getElementById('created-room-code').style.display = 'none';
+            document.getElementById('btn-join-created').style.display = 'none';
+            document.getElementById('btn-create').disabled = false;
+            document.getElementById('btn-create').textContent = 'Create Room';
+            currentRoomId = null;
+        }
+
+        // File selection
+        document.getElementById('file-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const player = document.getElementById('movie-player');
+            player.src = URL.createObjectURL(file);
+            player.style.display = 'block';
+            document.getElementById('movie-placeholder').style.display = 'none';
+            document.getElementById('file-name').textContent = file.name;
+        });
+    </script>
+</body>
+
+</html>
